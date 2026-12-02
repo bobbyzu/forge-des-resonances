@@ -1,0 +1,155 @@
+/* Nouvelle expérience, même papier et même vieux rose que la v0.1.9. */
+.intro-grid {padding-top:38px}
+h1 {font-size:clamp(60px,8.5vw,130px)}
+.matieres {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:20px 0 22px}
+.matieres button {text-align:left;background:#fff9f4;border:1px solid #d5c6c2;color:var(--encre);border-radius:3px;min-height:44px;padding:8px 11px;font-size:12px;line-height:1.35}
+.matieres button[aria-pressed=true] {border-color:var(--vieux-rose);background:#f4e3e3;color:#763f55;font-weight:750}
+.matieres button:disabled {opacity:.67}
+.panneau .aide {margin-top:-13px;margin-bottom:12px;font-size:13px}
+.field[hidden],button[hidden] {display:none!important}
+.field {padding:18px 0}
+.controls-inline button {flex-grow:0}
+.scene {background:#f2e8e4}
+.scene svg {min-height:350px}
+.fil-souvenir {fill:none;stroke:#9b6174;stroke-width:3.5;stroke-linecap:round;opacity:.86}
+.fil-secondaire {fill:none;stroke:#7d7181;stroke-width:2.5;stroke-linecap:round;opacity:.54}
+.fil-boucle {stroke:#b07a85;stroke-dasharray:7 9}
+.fil-patiné {fill:none;stroke:#a26679;stroke-linecap:round;pointer-events:none;filter:blur(.9px)}
+.fil-vivant {fill:none;stroke:#d18192;stroke-linecap:round;filter:drop-shadow(0 0 5px #ca8791)}
+.noeud {fill:#fffaf6;stroke:#6f5a66;stroke-width:2}
+.noeud.ancre {fill:#e2afaf;stroke:#a36177;stroke-width:3}
+.nom {font-size:16px;fill:#43313e;font-weight:650;paint-order:stroke;stroke:#f2e8e4;stroke-width:5px}
+.index {fill:#51414a;font-size:12px;font-weight:650}
+.note {margin-top:0}
+.note h3 {font-size:23px}
+.scene-footer {min-height:45px}
+.panneau h2 {font-size:32px}
+@media (max-width:560px) {
+ .scene svg {min-height:275px}
+ .matieres button {font-size:12px}
+ .nom {font-size:20px}
+ .index {font-size:18px}
+ .controls-inline button {flex:1 1 43%}
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after {animation:none!important;transition:none!important} }
+
+/* v0.2.1 — Trois seuils perceptibles, sur la même feuille. */
+.label-row #etape-visuelle {font-size:11px;letter-spacing:.13em;color:#99566a;font-weight:800}
+.scene {transition:background-color .65s ease}
+.scene[data-phase="fil"] {background:#f2e8e4}
+.scene[data-phase="reseau"] {background:#f0e5e3}
+.scene[data-phase="echo"] {background:#eee1e2}
+.fil-souvenir {stroke:#915366;stroke-width:4;opacity:1}
+.fil-secondaire {stroke:#8a7586;stroke-width:3.3;opacity:.76}
+.fil-boucle {stroke:#b36d83;stroke-width:2.8;opacity:.75;stroke-dasharray:9 11}
+.fil-secondaire.naissance:not(.fil-boucle) {animation:fil-croit .85s ease-out both;stroke-dasharray:1000;stroke-dashoffset:0}
+.noeud.bourgeon {fill:#fff6f1;stroke:#ad7181;stroke-width:2.8;animation:noeud-eclot .55s ease-out}
+.fil-patiné {stroke:#be6c88;filter:blur(1.6px)}
+.fil-vivant {stroke:#dd6587;filter:drop-shadow(0 0 8px #d57b94)}
+.fil-etincelle {fill:none;stroke:#ffe5ed;stroke-linecap:round;stroke-dasharray:12 22;animation:none}
+.aura {fill:#d7809b;filter:blur(8px)}
+.onde {fill:none;stroke:#bd6582;stroke-width:3;filter:drop-shadow(0 0 5px #ca7993);transform-box:fill-box;transform-origin:center;animation:none}
+.battements {display:flex;justify-content:center;gap:12px;padding:20px 0 0}
+.battements[hidden] {display:none!important}
+.battements i {display:block;width:9px;height:9px;border-radius:50%;border:1px solid #bca4ab;background:transparent;transition:background-color .45s ease,transform .45s ease}
+.battements i.accompli {background:#ac6877;border-color:#ac6877}
+.battements i.courant {transform:scale(1.4);box-shadow:0 0 0 6px #b8728533}
+@keyframes fil-croit {from{stroke-dashoffset:1000;opacity:.15}to{stroke-dashoffset:0;opacity:.76}}
+@keyframes noeud-eclot {from{opacity:0;transform:scale(.7);transform-origin:center}to{opacity:1;transform:scale(1);transform-origin:center}}
+@keyframes passage {from{stroke-dashoffset:0}to{stroke-dashoffset:-102}}
+@keyframes onde {from{opacity:.76;transform:scale(.7)}to{opacity:0;transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce) {
+ .scene {transition:none!important}
+ .fil-secondaire.naissance:not(.fil-boucle){stroke-dasharray:none!important;stroke-dashoffset:0!important}
+ .fil-etincelle{stroke-dasharray:none!important}
+}
+/* Les géométries du fil — un sélecteur d'atelier, non une nouvelle feuille. */
+.geometries{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0;border-bottom:1px solid #d5c6c2}
+.geometries span{font-size:10px;letter-spacing:.13em;color:#795b69;margin-right:12px;font-weight:700}
+.geometries button{font:inherit;font-size:12px;background:transparent;color:#654754;border:1px solid #cbb9bf;border-radius:3px;padding:8px 14px;cursor:pointer;min-height:36px}
+.geometries button[aria-pressed=true]{background:#e8cfd5;border-color:#9b6174;color:#63394c;font-weight:700}
+.geometries button:focus-visible{outline:2px solid #7d435d;outline-offset:3px}
+#dessin[data-forme=constellation] .orbite,#dessin[data-forme=radiale] .orbite,#dessin[data-forme=constellation] .centre{display:none}
+
+/* v0.2.3 — Les Harmoniques du fil : peu d'options, davantage de vie interne. */
+#dessin{--souffle-x:0px;--souffle-y:0px;transform:translate(var(--souffle-x),var(--souffle-y));transition:transform .10s linear,filter .6s ease}
+.scene[data-phase="reseau"] #dessin{filter:saturate(1.02)}
+.scene[data-phase="echo"] #dessin{filter:saturate(1.06)}
+.fil-residuel{fill:none;stroke:#ca7892;stroke-linecap:round;pointer-events:none;filter:drop-shadow(0 0 6px #db9fb0)}
+@media (prefers-reduced-motion:reduce){.scene[data-phase="reseau"],.scene[data-phase="echo"]{animation:none!important}#dessin{transform:none!important;filter:none!important}}
+
+/* v0.2.4 — Les étincelles suivent l'horloge de l'écho, pas une boucle CSS. */
+.scene[data-phase="echo"] .fil-etincelle {animation:none}
+.scene[data-phase="echo"] .onde {animation:none}
+@media (prefers-reduced-motion: reduce) {#dessin {transition:none!important}}
+
+/* Édition de lecture publique : une invitation discrète, sans barre d’options supplémentaire. */
+.notice-public {max-width:1460px;margin:0 auto;padding:24px clamp(18px,4vw,70px) 42px;border-top:1px solid var(--filet)}
+.notice-public h2 {font-size:clamp(28px,3.8vw,48px);margin:12px 0 18px;line-height:1.15}
+.notice-public p {max-width:730px;font-size:15px;line-height:1.8;color:var(--encre-doux);margin:0 0 16px}
+.rejoindre {display:none}
+.top nav a {text-decoration:none;border-bottom:1px solid transparent}
+.top nav a:hover, .top nav a:focus-visible {border-bottom-color:currentColor}
+@media (max-width:950px) {.layout .panneau{order:-1}.rejoindre{display:inline-block;margin-top:18px;font-size:13px;font-weight:650;color:#763f55;text-underline-offset:5px}}
+@media (max-width:560px) {.notice-public {padding-top:26px;padding-bottom:24px}}
+
+/* RC2 — Relief : une gravure de courbes de niveau. Ni fils, ni pastilles : un terrain. */
+#dessin[data-forme=relief] .orbite,#dessin[data-forme=relief] .centre{display:none}
+.scene:has(#dessin[data-forme=relief]){background:#f5ece6}
+.courbe{fill:none;stroke:#8e5468;stroke-linecap:round;stroke-linejoin:round;opacity:.62;pointer-events:none}
+.courbe.maitresse{stroke:#7a3f55;opacity:.85}
+.courbe.plaine{stroke:#a98b96;opacity:.38}
+#dessin[data-phase=echo] .courbe{stroke:#9a4d68}
+#dessin[data-phase=echo] .courbe.maitresse{stroke:#6f3149}
+.repere-relief{stroke:#a3919a;stroke-width:1;opacity:.55}
+.cote{fill:#4a3440}
+.cote.ancre{fill:#8e3f5d}
+.toponyme{font-family:Georgia,serif;font-style:italic;font-size:17px;fill:#3e2c37;paint-order:stroke;stroke:#f5ece6;stroke-width:5px;stroke-linejoin:round;letter-spacing:.02em}
+.toponyme.ancre{fill:#7e3550}
+@media (max-width:560px){.toponyme{font-size:31px;stroke-width:7px}.courbe{stroke-width:1.5}.courbe.maitresse{stroke-width:2.6}.cote{r:5px}}
+
+/* RC2.2 — Organique : cordage. Les brins se tordent autour du fil ; les brins neufs viennent de l'usage. */
+.brin{fill:none;stroke:#7d4a5e;stroke-linecap:round;opacity:.55;pointer-events:none}
+.brin.brin-neuf{stroke:#b0607e;opacity:.7}
+#dessin[data-forme=organique] .fil-secondaire,#dessin[data-forme=organique] .fil-souvenir{opacity:.3}
+.brin{opacity:.72}
+
+/* RC2.2 — Radiale : disque, secteurs, arcs sur anneaux, cernes de croissance. */
+#dessin[data-forme=radiale] .centre{font-size:15px;fill:#8a5e70}
+.rayon{stroke:#c9b3ba;stroke-width:1;fill:none}
+.anneau-cadre{fill:none;stroke:#b7a0a8;stroke-width:1.2}
+.anneau-cadre.fin{stroke-dasharray:2 6;stroke:#c7b1b8}
+.secteur{fill:#e7c4cf;opacity:.55;stroke:none}
+.secteur.ancre{fill:#d99db2;opacity:.62}
+.cerne{fill:none;stroke:#6e3049;opacity:.75}
+.cerne.recent{stroke:#b04a72;opacity:.95}
+.arc{fill:none;stroke:#4a2e3c;stroke-linecap:round;opacity:.78}
+.arc.initial{stroke:#9b3a62;opacity:.95}
+.arc.boucle{stroke-dasharray:6 5}
+.attache{fill:#4a2e3c}
+.onde-radiale{fill:none;stroke:#b04a72;stroke-width:2.4}
+.repere-radial{fill:#bba7ae}
+.nom-radial{font-family:Georgia,serif;font-size:17px;fill:#3e2c37;letter-spacing:.04em;text-transform:uppercase;font-size:13px;font-weight:700}
+.nom-radial.ancre{fill:#8e3f5d}
+
+/* RC2.2 — Constellation : un ciel de nuit. Lumière, points, trajectoires, poussière. */
+.scene:has(#dessin[data-forme=constellation]){background:#1b1420}
+.scene:has(#dessin[data-forme=constellation]) .scene-footer{color:#dccbd3;border-top-color:#3b2d39}
+.etoiles{fill:none;stroke:#efdfe7;stroke-linecap:round}
+.etoiles.couche-0{stroke-width:1.1;opacity:.35}
+.etoiles.couche-1{stroke-width:1.7;opacity:.5}
+.etoiles.couche-2{stroke-width:2.4;opacity:.7}
+.asterisme{fill:none;stroke:#e9d3de;stroke-width:1.3;stroke-dasharray:1 7;stroke-linecap:round;opacity:.7}
+.asterisme.initial{stroke:#ffd7e6;stroke-width:1.8;opacity:.95}
+.asterisme.boucle{opacity:.4}
+.poussiere{fill:none;stroke:#f3c9da;stroke-linecap:round}
+.queue{fill:none;stroke:#ffe3ee;stroke-linecap:round}
+.comete{fill:#fff6fa}
+.halo-astre{pointer-events:none}
+.eclat{stroke:#fbe6ef;stroke-width:1.1;stroke-linecap:round;opacity:.85}
+.eclat.ancre{stroke:#ffd2e3;stroke-width:1.4}
+.astre{fill:#fff8fb}
+.astre-eteint{fill:#9d8a96;opacity:.6}
+.nom-astre{font-family:Georgia,serif;font-style:italic;font-size:16px;fill:#e8d6df;letter-spacing:.03em}
+.nom-astre.ancre{fill:#ffc9dc}
+@media (max-width:560px){.nom-radial{font-size:21px}.nom-astre{font-size:25px}.brin{stroke-width:1.8}.etoiles.couche-0{stroke-width:2}.asterisme{stroke-width:2.2}}

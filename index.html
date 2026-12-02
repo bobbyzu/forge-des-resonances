@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>La mémoire du souffle — La Forge des Résonances</title>
+  <link rel="stylesheet" href="assets/echos.css">
+  <link rel="stylesheet" href="assets/continuum.css">
+  <script src="assets/reseau-core.js" defer></script>
+  <script src="assets/echo-core.js" defer></script>
+  <script src="assets/continuum-core.js" defer></script>
+  <script src="assets/geometries.js" defer></script>
+  <script src="assets/relief-core.js" defer></script>
+  <script src="assets/formes-core.js" defer></script>
+  <script src="assets/harmoniques-core.js" defer></script>
+  <script src="assets/continuum.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#atelier">Aller à l'instrument</a>
+  <header class="top">
+    <div class="topline"><span class="brand">LA FORGE DES RÉSONANCES</span><nav aria-label="Navigation"><a href="#atelier">L’instrument</a><a href="#a-propos">L’œuvre</a><a href="#colophon">Colophon</a></nav></div>
+    <div class="geometries" role="group" aria-label="Représentation de la feuille"><span>FORME DE LA FEUILLE</span><button type="button" data-forme="organique" aria-pressed="true">Organique</button><button type="button" data-forme="relief" aria-pressed="false">Relief</button><button type="button" data-forme="radiale" aria-pressed="false">Radiale</button><button type="button" data-forme="constellation" aria-pressed="false">Constellation</button></div>
+    <div class="intro-grid"><div><p class="eyebrow">UNE EXPÉRIENCE À PARCOURIR / HUIT ÉCHOS</p><h1>La mémoire<br><em>du souffle.</em></h1><p class="lead">Tendre. Relier. Laisser une trace.</p></div><div class="aside-intro"><span class="star">✳</span><p>Deux matières. Un fil. Huit échos. Et ce qui demeure.</p></div></div>
+  </header>
+  <main class="layout" id="atelier">
+    <section class="instrument" aria-labelledby="scene-title">
+      <div class="label-row"><h2 id="scene-title">La feuille vivante</h2><span id="etape-visuelle">I — TENDRE</span></div>
+      <div class="scene">
+        <svg id="dessin" viewBox="0 0 900 600" role="img" aria-labelledby="titre-scene description-scene">
+          <title id="titre-scene">Composition géométrique de matières reliées</title>
+          <desc id="description-scene">La scène évolue sur la même feuille : une corde, puis un réseau, puis des traces laissées par les impulsions. Les commandes et la transcription donnent une alternative textuelle.</desc>
+          <circle class="orbite" cx="450" cy="300" r="210"></circle>
+          <circle class="orbite orbit-2" cx="450" cy="300" r="120"></circle>
+          <defs><radialGradient id="halo-astre"><stop offset="0" stop-color="#ffe9f1" stop-opacity=".55"></stop><stop offset=".35" stop-color="#e6a9c0" stop-opacity=".18"></stop><stop offset="1" stop-color="#e6a9c0" stop-opacity="0"></stop></radialGradient></defs>
+          <g id="ciel" aria-hidden="true"></g><g id="radiale" aria-hidden="true"></g><g id="relief" aria-hidden="true"></g><g id="auras"></g><g id="traces"></g><g id="liens"></g><g id="points"></g>
+          <text id="mot-central" class="centre" x="450" y="307" text-anchor="middle">à venir</text>
+        </svg>
+        <div class="scene-footer"><span id="phrase">Deux matières. Un fil possible.</span><span aria-hidden="true">✳</span></div>
+      </div>
+      <div class="battements" id="battements" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="controls-inline" id="gestes">
+        <button type="button" class="primary" id="continuer" disabled>Faire naître le réseau →</button>
+        <button type="button" id="avancer" hidden>Un battement →</button>
+        <button type="button" id="jouer" hidden>Laisser courir</button>
+        <button type="button" id="nouvelle">Nouvelle feuille</button>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="etat">Choisis deux matières.</p>
+      <details class="transcription"><summary>Lire le geste en texte</summary><p id="explication">Choisis deux matières. Leur lien apparaîtra sur la feuille.</p><p id="relief-texte" hidden></p><p id="forme-texte" hidden></p><ul id="transcription"></ul></details>
+    </section>
+    <aside class="panneau" aria-labelledby="panneau-titre">
+      <span class="eyebrow">LES GESTES</span><h2 id="panneau-titre">D'abord, un fil.</h2>
+      <p class="aide" id="consigne">Choisis deux matières. Elles restent liées quand le réseau grandit.</p>
+      <div class="matieres" role="group" aria-label="Choix des matières">
+        <button type="button" data-id="0" aria-pressed="false">Son</button>
+        <button type="button" data-id="1" aria-pressed="false">Géométrie</button>
+        <button type="button" data-id="2" aria-pressed="false">Logiciel libre</button>
+        <button type="button" data-id="3" aria-pressed="false">Observation</button>
+        <button type="button" data-id="4" aria-pressed="false">Cuisine</button>
+        <button type="button" data-id="5" aria-pressed="false">Détour</button>
+        <button type="button" data-id="6" aria-pressed="false">Machines</button>
+        <button type="button" data-id="7" aria-pressed="false">Soin</button>
+      </div>
+      <div class="field" id="reglage-tension"><label for="tension">Souplesse du fil <output id="tension-val" for="tension">50 %</output></label><input id="tension" type="range" min="0" max="100" value="50" step="5"></div>
+      <div class="field" id="reglage-detours" hidden><label for="detours">Détours <output id="detours-val" for="detours">1</output></label><input id="detours" type="range" min="0" max="3" value="1" step="1"></div>
+      <div class="field" id="reglage-retenue" hidden><label for="retenue">Persistance <output id="retenue-val" for="retenue">douce</output></label><input id="retenue" type="range" min="20" max="90" value="68" step="2"></div>
+      <div class="note"><span class="asterisk">✳</span><h3 id="note-titre">Un point appelle l'autre.</h3><p id="note-texte">Il n’y a rien à gagner. Seulement quelque chose à éprouver.</p></div>
+      <a class="rejoindre" href="#scene-title">Voir la feuille ↓</a>
+    </aside>
+  </main>
+  <section class="notice-public" id="a-propos" aria-labelledby="apropos-titre">
+    <span class="eyebrow">UNE ŒUVRE À PARCOURIR</span>
+    <h2 id="apropos-titre">Il n’y a pas de bonne feuille.</h2>
+    <p>Choisis deux matières pour tendre un fil. Laisse ensuite naître un réseau, puis huit échos. Chaque passage marque certains chemins ; la feuille ne revient pas tout à fait à son état initial.</p>
+    <p>Tu peux changer de géométrie à tout moment : organique, relief, radiale ou constellation. En relief, la feuille cesse d’être un réseau de fils : elle devient un terrain gravé, où chaque passage soulève les lieux parcourus et marque les crêtes. En organique, les liens sont des cordages qui gagnent des brins ; en radiale, un disque qui pousse en cernes ; en constellation, un ciel où les passages laissent de la poussière. La représentation change, mais pas les liens ni leurs souvenirs. La fin n’est pas un arrêt net : observe ce qui demeure.</p>
+  </section>
+  <section class="colophon" id="colophon"><details><summary>Après l’expérience · Colophon et méthode</summary><div class="colophon-inner">
+    <h2>Une partition pour des relations imaginaires</h2>
+    <p>La mémoire du souffle est une création interactive de la Forge des Résonances, née du dialogue de Kaëlys et d’Aël. Huit matières fictives servent de point de départ ; elles ne représentent aucune personne, relation ou donnée réelle. Le premier fil est conservé lorsque le réseau grandit. Chaque battement fait circuler un signal abstrait et laisse une patine sur les chemins parcourus. Les quatre formes montrent la même séance.</p>
+    <p>Le premier écho apparaît immédiatement, puis sept intervalles irréguliers composent la suite. Après le huitième, la feuille porte encore une vibration différenciée par son histoire. Il ne s’agit ni d’une simulation acoustique, ni d’une mesure physique, ni d’une représentation de données réelles : c’est un instrument poétique sans son.</p>
+    <p>L’œuvre fonctionne localement, sans compte, sans requête réseau ni sauvegarde de la séance. « Nouvelle feuille » recommence à zéro. Changer d’onglet interrompt la lecture automatique sans la relancer. Avec le réglage de réduction des animations, les huit battements peuvent être parcourus manuellement. « Lire le geste en texte » offre une transcription de la scène.</p>
+    <p>Direction artistique : Aël, en collaboration avec Kaëlys. Interprétation topographique « Relief », puis réinterprétation des formes Organique, Radiale et Constellation : Castor (Claude Code), sous la direction artistique d’Aël. Regard critique dans l’atelier : Matus. Contre-audits techniques des versions de travail : Silus. Cette édition ne présume pas d’une validation de chaque environnement matériel ou de lecteur d’écran.</p>
+  </div></details></section>
+  <footer><span>LA FORGE DES RÉSONANCES — LA MÉMOIRE DU SOUFFLE</span><span>UNE FEUILLE, PLUSIEURS DEVENIRS</span></footer>
+</body>
+</html>
